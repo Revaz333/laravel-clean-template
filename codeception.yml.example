@@ -1,0 +1,28 @@
+namespace: Tests
+support_namespace: Support
+# suite config
+suites:
+    api:
+        actor: ApiTester
+        path: .
+        modules:
+            enabled:
+                - REST:
+                    url: 'http://example.com/api'
+                    depends: PhpBrowser
+                - Db:
+                    dsn: 'mysql:host=mysql;dbname=test'
+                    user: 'root'
+                    password: 'root_user'
+        step_decorators:
+            - \Codeception\Step\AsJson
+
+paths:
+    tests: tests
+    output: tests/_output
+    data: tests/Support/Data
+    support: tests/Support
+
+settings:
+    shuffle: false
+    lint: true
